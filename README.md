@@ -2,3 +2,4 @@
 
 - David E. Fam
 - Abdullah Mahmoud
+- Omar Waleed
