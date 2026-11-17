@@ -1,2 +1,6 @@
 "# L3-Machine-Learning-Project" 
-Menna
+
+- David E. Fam
+- Abdullah Mahmoud
+- Omar Waleed
+- Menna
