@@ -28,6 +28,6 @@ Keep original source files in the part’s `datasets/` folder. Commit small file
 
 ## Course guidelines and final deliverables
 
-Read the [professor’s original PDF](docs/ML-Project-Guidelines.pdf) for the full rubric. The [agent instructions](AGENTS.md) summarize the requirements, including the academic integrity rule that students must write their own project code.
+Read the [professor’s original PDF](docs/ML-Project-Guidelines.pdf) for the full rubric. The [agent instructions](AGENTS.md) summarize the data, evaluation, and submission requirements.
 
 For final submission, the team will add notebook run instructions, Python dependencies in `requirements.txt`, a shared `gui/`, and saved models in `models/`. The report will cover all three parts, GUI screenshots, and individual contributions. The team leader submits the repository link and the team completes the cover sheet.

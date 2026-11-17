@@ -2,12 +2,6 @@
 
 These instructions apply throughout the repository. Read the [professor’s original Machine Learning Project Guidelines](docs/ML-Project-Guidelines.pdf) for the full requirements. See [README.md](README.md) for team assignments and deadlines.
 
-## Academic integrity · PDF §8
-
-- The professor prohibits AI tools from writing submitted project code. When assisting with coursework, explain concepts and error messages so students can write and revise their own preprocessing, notebooks, models, evaluation, and GUI.
-- The course prohibits copying code from other teams, previous projects, and online notebooks, and sharing project code with other teams. Students may use official library documentation, course material, and TA help.
-- Each student commits their own work throughout the project and must be able to explain and modify their work during the discussion. Every member attends and should understand all three parts.
-
 ## Data and evaluation · PDF §§3–5
 
 - Use the original data released by the source. Pre-organized class folders are acceptable. Students do the applicable preprocessing themselves and justify the steps they apply or skip. California Housing, MNIST, and scikit-learn’s `load_digits` are excluded.
