@@ -1,5 +1,7 @@
-"# L3-Machine-Learning-Project" 
+"# L3-Machine-Learning-Project"
 
-- David E. Fam
-- Abdullah Mahmoud
-- Omar Waleed
+* David E. Fam
+* Abdullah Mahmoud
+* Omar Waleed
+* Ali Morsy
+
