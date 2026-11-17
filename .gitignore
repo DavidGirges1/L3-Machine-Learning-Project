@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.DS_Store
+
+# Keep generated dataset outputs local.
+/part_*/datasets/processed/
+
+# TrashNet original files are distributed by the dataset authors.
+/part_b_images/datasets/*
+!/part_b_images/datasets/README.md
