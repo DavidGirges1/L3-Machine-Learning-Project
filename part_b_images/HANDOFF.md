@@ -6,22 +6,22 @@
 
 1. Clone the repo and check out the feature branch (or main after merge):
 
-   \`\`\`bash
+   ```bash
    git clone https://github.com/DavidGirges1/L3-Machine-Learning-Project.git
    cd L3-Machine-Learning-Project
-   \`\`\`
+   ```
 
 2. Install Python 3.10+ and the packages:
 
-   \`\`\`bash
+   ```bash
    python -m pip install -r part_b_images/requirements-data.txt
-   \`\`\`
+   ```
 
 3. Launch Jupyter Lab:
 
-   \`\`\`bash
+   ```bash
    python -m jupyter lab
-   \`\`\`
+   ```
 
 4. Open **part_b_images/01_trashnet_data_loading.ipynb** and select **Run All**. First run will download the original **dataset-original.zip (~3.6 GB)** from [Gary Thung and Mindy Yang's TrashNet](https://huggingface.co/datasets/garythung/trashnet/blob/main/dataset-original.zip). Allow disk space for both ZIP and extracted images.
 
