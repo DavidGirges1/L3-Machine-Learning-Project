@@ -1,0 +1,7 @@
+# Dependencies for the original TrashNet data loading notebook
+huggingface_hub>=0.34,<2
+hf_xet>=1.1
+Pillow>=10,<13
+pandas>=2,<4
+matplotlib>=3.8,<5
+jupyterlab>=4,<5
