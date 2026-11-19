@@ -11,3 +11,7 @@ Follow the [original image download instructions](datasets/README.md). Record cl
 ## Model comparison
 
 Compare Logistic Regression and KNN Classifier using a stratified split. Tune at least one hyperparameter per model on validation data. Report test accuracy, a confusion matrix, and per-class precision, recall, and F1. Evaluate K-Means separately with a training-derived cluster-to-label mapping, accuracy, and the Silhouette score. Explain how clustering differs from supervised classification.
+
+## Data acquisition notebook — David → Abdallah
+
+Run [01_trashnet_data_loading.ipynb](01_trashnet_data_loading.ipynb) to download the **original** image archive, check class counts and image readability, and generate a local `datasets/image_manifest.csv` for Abdallah's preprocessing. Install packages from [requirements-data.txt](requirements-data.txt) and follow the step-by-step [handoff guide](HANDOFF.md). Source photos are intentionally Git-ignored. No preprocessing or modeling is done in this notebook.
