@@ -12,3 +12,6 @@ venv/
 # TrashNet original files are distributed by the dataset authors.
 /part_b_images/datasets/*
 !/part_b_images/datasets/README.md
+
+# Download Zomato source data locally from Kaggle.
+/part_a_numerical/datasets/Zomato Dataset.csv
