@@ -11,3 +11,9 @@ Follow the [dataset placement instructions](datasets/README.md). Document text c
 ## Model comparison
 
 Compare Logistic Regression and Linear SVM using a stratified split. Tune at least one hyperparameter per model on validation data. Report test accuracy, a confusion matrix, and per-class precision, recall, and F1.
+
+## Run preprocessing
+
+Install JupyterLab, pandas and scikit-learn, then open [TextPreprocessing.ipynb](TextPreprocessing.ipynb) and run all cells. The source file is already in `datasets/`.
+
+The notebook lowercases messages, strips HTML, replaces URLs with a token, and removes punctuation, numbers and English stopwords. It removes empty messages and conflicting labels after normalization, then keeps each normalized message in a single split. Both split stages are seeded and stratified. The notebook reports the split sizes and TF-IDF vocabulary size and exposes the fitted vectorizer and feature matrices for the modeling stage.
