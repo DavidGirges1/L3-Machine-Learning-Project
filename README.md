@@ -12,9 +12,9 @@ Three pairs are building models for delivery-time prediction, waste-image classi
 
 | Track | Pair | Required models | Task and definition of done |
 | --- | --- | --- | --- |
-| [A · Zomato delivery time](part_a_numerical/) | Asmaa Hesham and Menna | Linear Regression, KNN Regressor | [Part A issue #undefined](https://github.com/DavidGirges1/L3-Machine-Learning-Project/issues/12) |
-| [B · TrashNet waste images](part_b_images/) | David E. Fam and Abdullah Mahmoud | Logistic Regression, KNN Classifier, and a separate K-Means evaluation | [Part B issue #undefined](https://github.com/DavidGirges1/L3-Machine-Learning-Project/issues/13) |
-| [C · SMS spam detection](part_c_text/) | Omar Waleed and Ali Morsy | Logistic Regression, Linear SVM | [Part C issue #undefined](https://github.com/DavidGirges1/L3-Machine-Learning-Project/issues/14) |
+| [A · Zomato delivery time](part_a_numerical/) | Asmaa Hesham and Menna | Linear Regression, KNN Regressor | [Part A issue #12](https://github.com/DavidGirges1/L3-Machine-Learning-Project/issues/12) |
+| [B · TrashNet waste images](part_b_images/) | David E. Fam and Abdullah Mahmoud | Logistic Regression, KNN Classifier, and a separate K-Means evaluation | [Part B issue #13](https://github.com/DavidGirges1/L3-Machine-Learning-Project/issues/13) |
+| [C · SMS spam detection](part_c_text/) | Omar Waleed and Ali Morsy | Logistic Regression, Linear SVM | [Part C issue #14](https://github.com/DavidGirges1/L3-Machine-Learning-Project/issues/14) |
 
 1. **Open your pair's issue.** It lists individual responsibilities, the input files, models, tuning settings to try, required metrics, and the definition of done. All three pairs can start in parallel.
 2. **Reproduce your preprocessing** from the linked track folder. Fit on the training split, pick settings and the handoff model on validation, and run test evaluation after those choices are fixed.
