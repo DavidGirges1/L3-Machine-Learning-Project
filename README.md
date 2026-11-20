@@ -1,33 +1,36 @@
 # L3 Machine Learning Project
 
-Six students, working in three pairs, will build and compare models for delivery-time prediction, waste-image classification, and SMS spam detection. A shared GUI will use the saved models to make predictions.
+Three pairs are building models for delivery-time prediction, waste-image classification, and SMS spam detection. A shared GUI will use the saved predictors.
 
-## Team and project responsibilities
+| Milestone | Status | Deliverable |
+| --- | --- | --- |
+| **1 · Data and preprocessing** | **Done** | Original datasets, reproducible preprocessing, and train/validation/test splits are merged into `main`. |
+| **2 · Train and evaluate models** | **Current** | Compare the required models, report held-out results, and save one reloadable predictor per track. |
+| **3 · GUI and submission** | Upcoming | Connect the three predictors to one GUI and complete the report and submission. |
 
-| Part | Pair | Goal and models | Dataset folder |
+## Milestone 2 · Start here
+
+| Track | Pair | Required models | Task and definition of done |
 | --- | --- | --- | --- |
-| [A · Numerical regression](part_a_numerical/) | Asmaa Hesham and Menna | Predict Zomato delivery time in minutes with Linear Regression and KNN Regressor. | [`part_a_numerical/datasets/`](part_a_numerical/datasets/) |
-| [B · Image classification](part_b_images/) | David E. Fam and Abdullah Mahmoud | Classify original TrashNet images as paper, glass, plastic, metal, or cardboard. Compare Logistic Regression and KNN Classifier and evaluate K-Means clustering separately. | [`part_b_images/datasets/`](part_b_images/datasets/) |
-| [C · Text classification](part_c_text/) | Omar Waleed and Ali Morsy | Classify UCI SMS messages as spam or ham with Logistic Regression and Linear SVM. | [`part_c_text/datasets/`](part_c_text/datasets/) |
+| [A · Zomato delivery time](part_a_numerical/) | Asmaa Hesham and Menna | Linear Regression, KNN Regressor | [Part A issue #undefined](https://github.com/DavidGirges1/L3-Machine-Learning-Project/issues/12) |
+| [B · TrashNet waste images](part_b_images/) | David E. Fam and Abdullah Mahmoud | Logistic Regression, KNN Classifier, and a separate K-Means evaluation | [Part B issue #undefined](https://github.com/DavidGirges1/L3-Machine-Learning-Project/issues/13) |
+| [C · SMS spam detection](part_c_text/) | Omar Waleed and Ali Morsy | Logistic Regression, Linear SVM | [Part C issue #undefined](https://github.com/DavidGirges1/L3-Machine-Learning-Project/issues/14) |
 
-Each pair owns dataset sourcing, preprocessing, model comparison, and reporting for its part. Each student commits their own contributions under their GitHub account throughout the project.
+1. **Open your pair's issue.** It lists individual responsibilities, the input files, models, tuning settings to try, required metrics, and the definition of done. All three pairs can start in parallel.
+2. **Reproduce your preprocessing** from the linked track folder. Fit on the training split, pick settings and the handoff model on validation, and run test evaluation after those choices are fixed.
+3. **Prepare your handoff.** Add a reproducible modeling notebook, a short results summary, and one saved predictor with its preprocessing. Reload it in a fresh session and make a prediction using the kind of input the GUI will receive.
+4. **Open a PR into `main`.** Start from current `main`, link the issue, and ask your partner to review. Each teammate commits under their own GitHub account. Teammates with read access push to their fork and open a PR from there.
 
-## Team deadline · Friday, November 20, 2026
+## Milestone 1 · Verified results
 
-- [ ] **Asmaa and Menna** add the original Zomato CSV or its download instructions and complete numerical EDA and preprocessing.
-- [ ] **David and Abdullah** prepare the five classes from the original TrashNet images, share the download and extraction instructions, and complete image preprocessing and feature extraction.
-- [ ] **Omar and Ali** add the original UCI SMS data or its download instructions and complete text cleaning and feature extraction.
+| Track | Preprocessing verified on original data | Merged |
+| --- | --- | --- |
+| Zomato | 45,584 orders, 30 features, and training-fitted imputation, encoding, and scaling. | [PR #10](https://github.com/DavidGirges1/L3-Machine-Learning-Project/pull/10) |
+| TrashNet | 2,390 images across five classes, stratified splits, and 1,812 HOG and color features per image. | [PR #11](https://github.com/DavidGirges1/L3-Machine-Learning-Project/pull/11) |
+| SMS Spam | 5,040 usable messages after cleaning and deduplication, with a 6,059-term TF-IDF vocabulary fitted on training data. | [PR #9](https://github.com/DavidGirges1/L3-Machine-Learning-Project/pull/9) |
 
-Keep original source files in the part’s `datasets/` folder. Commit small files when the source terms permit redistribution. Share the source link and local placement instructions for large files. Keep preprocessing work and its explanation in the owning part’s folder so a teammate can reproduce it.
+## Course submission
 
-## Working together on GitHub
+The final repository includes notebook run instructions, `requirements.txt`, the shared `gui/`, and saved predictors under `models/`. The report covers all three parts, GUI screenshots, and individual contributions. The team completes the cover sheet and the team leader submits the repository link.
 
-1. Start from the latest `main` and create a branch for your task, such as `part-a/numerical-preprocessing`. If you have read access, push your branch to your fork.
-2. Make focused commits for your own work and open a pull request targeting `main`. Include the data source, what you changed, and how to reproduce your checks.
-3. Ask your partner to review the changes before merging. Coordinate shared files such as this README and the GUI across all three pairs.
-
-## Course guidelines and final deliverables
-
-Read the [professor’s original PDF](docs/ML-Project-Guidelines.pdf) for the full rubric. The [agent instructions](AGENTS.md) summarize the data, evaluation, and submission requirements.
-
-For final submission, the team will add notebook run instructions, Python dependencies in `requirements.txt`, a shared `gui/`, and saved models in `models/`. The report will cover all three parts, GUI screenshots, and individual contributions. The team leader submits the repository link and the team completes the cover sheet.
+[Professor's project guidelines](docs/ML-Project-Guidelines.pdf) · [Repository instructions](AGENTS.md)
