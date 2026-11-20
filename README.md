@@ -4,7 +4,7 @@ Three pairs are building models for delivery-time prediction, waste-image classi
 
 | Milestone | Status | Deliverable |
 | --- | --- | --- |
-| **1 · Data and preprocessing** | **Done** | Original datasets, reproducible preprocessing, and train/validation/test splits are merged into `main`. |
+| **1 · Data and preprocessing** | **Done** | Dataset access instructions, reproducible preprocessing, and verified train/validation/test splits are on `main`. |
 | **2 · Train and evaluate models** | **Current** | Compare the required models, report held-out results, and save one reloadable predictor per track. |
 | **3 · GUI and submission** | Upcoming | Connect the three predictors to one GUI and complete the report and submission. |
 
