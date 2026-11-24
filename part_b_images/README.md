@@ -1,21 +1,32 @@
-# Part B · Waste image classification
+# Part B · TrashNet waste classification
 
-**Owners** David E. Fam and Abdullah Mahmoud
+Milestone 1 acquires the original photos and builds fixed stratified splits. Milestone 2 compares Logistic Regression and KNN, evaluates K-Means, and provides a saved classifier for the GUI.
 
-Classify waste as paper, glass, plastic, metal, or cardboard. Exclude the general trash class from the project. The authors list 594 paper, 501 glass, 482 plastic, 410 metal, and 403 cardboard images. Confirm the counts in the original archive during preprocessing. [TrashNet source](https://github.com/garythung/trashnet)
+## Reproduce the data and models
 
-## Dataset and preprocessing milestone
+1. From the repository root in a Python 3.12 environment, install the [notebook dependencies](requirements-data.txt) and the [predictor dependencies](requirements-predictor.txt).
 
-Follow the [original image download instructions](datasets/README.md). Record class counts and original dimensions. Resize to a consistent size, normalize pixels, and document the extracted features and their dimensions. Keep the preprocessing notebook and its run instructions in this folder.
+   ```bash
+   python -m pip install -r part_b_images/requirements-data.txt -r part_b_images/requirements-predictor.txt
+   python -m jupyter lab
+   ```
 
-## Model comparison
+2. Run [01_trashnet_data_loading.ipynb](01_trashnet_data_loading.ipynb) to download or load the original archive and build the manifest. See the [source data instructions](datasets/README.md) and [acquisition handoff](HANDOFF.md). The original images and generated data stay local.
+3. Run [02_trashnet_data_loading.ipynb](02_trashnet_data_loading.ipynb) to create `datasets/processed/trashnet_features.npz` in this folder. This builds the fixed splits of 1,673 train, 358 validation, and 359 test images. The 1,812 features per image come from HOG and RGB histograms after EXIF orientation correction, conversion to RGB, resizing to 128 × 128, and normalization.
+4. Run [03_trashnet_modeling.ipynb](03_trashnet_modeling.ipynb) to reproduce the [Milestone 2 results](MILESTONE_2_RESULTS.md) and regenerate the classifier. The notebook also verifies that a fresh Python process can reload the classifier and predict a held-out original photo.
 
-Compare Logistic Regression and KNN Classifier using a stratified split. Tune at least one hyperparameter per model on validation data. Report test accuracy, a confusion matrix, and per-class precision, recall, and F1. Evaluate K-Means separately with a training-derived cluster-to-label mapping, accuracy, and the Silhouette score. Explain how clustering differs from supervised classification.
+## Run a prediction
 
-## Data acquisition notebook — David → Abdallah
+The [saved classifier](../models/trashnet/classifier.joblib) is ready to run on a local image. For inference alone, install the predictor dependencies and run this from the repository root.
 
-Run [01_trashnet_data_loading.ipynb](01_trashnet_data_loading.ipynb) to download the **original** image archive, check class counts and image readability, and generate a local `datasets/image_manifest.csv` for Abdallah's preprocessing. Install packages from [requirements-data.txt](requirements-data.txt) and follow the step-by-step [handoff guide](HANDOFF.md). Source photos are intentionally Git-ignored. No preprocessing or modeling is done in this notebook.
+```bash
+python -m pip install -r part_b_images/requirements-predictor.txt
+python -m part_b_images.predict_trashnet path/to/photo.jpg
+```
 
-## Preprocessing notebook · Abdullah
+For the GUI, import `load_classifier` and `predict_image` from `part_b_images.predict_trashnet`. Call `load_classifier()` once, then pass the fitted classifier and an image path, binary file-like upload, or PIL image to `predict_image`. The return value is one of `cardboard`, `glass`, `metal`, `paper`, or `plastic`.
 
-After running the acquisition notebook, open [02_trashnet_data_loading.ipynb](02_trashnet_data_loading.ipynb) in the same environment and run all cells. It makes seeded, stratified splits of the 2,390 images, normalizes RGB pixels after resizing to 128 × 128, and extracts 1,764 HOG features plus 48 RGB histogram bins per image. These per-image operations require no fitted statistics. The local `datasets/processed/trashnet_features.npz` contains feature matrices, labels and image paths for all three splits. Load it with `numpy.load(..., allow_pickle=False)`.
+## Contributions
+
+- **Milestone 1.** David E. Fam handled original data acquisition. Abdullah Mahmoud built the stratified split and image preprocessing.
+- **Milestone 2.** David took ownership of the TrashNet modeling, evaluations, and predictor handoff. The implementation was generated with AI assistance.
