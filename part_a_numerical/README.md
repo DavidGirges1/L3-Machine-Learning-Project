@@ -18,7 +18,7 @@ Predict delivery time in minutes from the Zomato Delivery Operations Analytics d
 | [04 · Encoding and scaling](04-Encoding-and-Scaling.ipynb) | Training-fitted one-hot encoding and scaling, with aligned features and targets |
 | [05 · Dataset inspection](05-dataset-inspection.ipynb) | Split shape, feature consistency and quality checks |
 
-The prediction point is dispatch. The feature set excludes weather, traffic and multiple deliveries because the source does not establish when those measurements were available. Vehicle condition is recorded as a code from 0 to 3. Keep the generated files in `datasets/processed/`. Use the split CSV files under `datasets/processed/encoded_scaled/` for model comparison.
+The models use the original submission’s order features, including weather, traffic and the number of deliveries. The GUI accepts those values as inputs. Vehicle condition is recorded as a code from 0 to 3. Keep the generated files in `datasets/processed/`. Use the split CSV files under `datasets/processed/encoded_scaled/` for model comparison.
 
 See the original submissions from [Asmaa](https://github.com/DavidGirges1/L3-Machine-Learning-Project/pull/7) and [Menna and Asmaa](https://github.com/DavidGirges1/L3-Machine-Learning-Project/compare/part-a%2Fasmaa-zomato-initial-eda...part-a%2Fmenna-zomato-cleaning) for their individual commits.
 
@@ -31,16 +31,16 @@ python -m pip install -r part_a_numerical/requirements-predictor.txt jupyterlab 
 python -m jupyter lab
 ```
 
-Run preprocessing notebooks 01–04 in order, then run [KNN-regressor.ipynb](KNN-regressor.ipynb) followed by [Linear-Regression.ipynb](Linear-Regression.ipynb). Both use the fixed 31,908 train, 6,838 validation, and 6,838 test rows and the same 30 encoded features. The KNN notebook selects the handoff model by validation MAE before test evaluation. Both notebooks produce a predicted-vs-actual plot and report test errors.
+Run preprocessing notebooks 01–04 in order, then run [KNN-regressor.ipynb](KNN-regressor.ipynb) followed by [Linear-Regression.ipynb](Linear-Regression.ipynb). Both use the fixed 31,908 train, 6,838 validation, and 6,838 test rows and the same 41 encoded features. The KNN notebook selects the handoff model by validation MAE before test evaluation. Both notebooks produce a predicted-vs-actual plot and report test errors.
 
 | Model | Validation MAE (min) | Test MAE (min) | Test RMSE (min) | Test R² |
 | --- | ---: | ---: | ---: | ---: |
-| Linear Regression | 5.7759 | 5.6914 | 7.1350 | 0.4233 |
-| KNN Regressor (21 neighbors) | 5.6106 | 5.5989 | 7.0422 | 0.4382 |
+| Linear Regression | 4.8879 | 4.8060 | 6.0443 | 0.5861 |
+| KNN Regressor (11 neighbors) | 4.2340 | 4.2602 | 5.4372 | 0.6651 |
 
 Both models tended to overestimate orders that took up to 17 minutes and underestimate those that took more than 34 minutes. KNN had the lower validation MAE and is the GUI predictor.
 
-## Predict from a raw dispatch order
+## Predict from a raw order
 
 Running the KNN notebook generates `models/zomato/regressor.joblib` with the trained regressor, fitted imputers, encoder, scaler and feature order. Generate the file once before running the GUI. The artifact stays local because the KNN estimator stores its fitted feature and target arrays.
 
@@ -54,12 +54,15 @@ minutes = predict_minutes(bundle, {
     "Delivery_person_Age": 28,
     "Delivery_person_Ratings": 4.7,
     "Vehicle_condition": 2,
+    "multiple_deliveries": 1,
     "Restaurant_latitude": 19.076,
     "Restaurant_longitude": 72.878,
     "Delivery_location_latitude": 19.096,
     "Delivery_location_longitude": 72.908,
     "Order_Date": "16-05-2026",
     "Time_Orderd": "18:30",
+    "Weather_conditions": "Sunny",
+    "Road_traffic_density": "Medium",
     "Type_of_order": "Meal",
     "Type_of_vehicle": "motorcycle",
     "Festival": "No",
@@ -69,4 +72,4 @@ minutes = predict_minutes(bundle, {
 
 You can also save the same order as JSON and run `python -m part_a_numerical.predict_zomato order.json` from the repository root.
 
-The modeling notebooks preserve the original [KNN submission](https://github.com/DavidGirges1/L3-Machine-Learning-Project/tree/part-a/asmaa-knn-regressor/part_a_numerical) and [Linear Regression submission](https://github.com/DavidGirges1/L3-Machine-Learning-Project/tree/part-a/menna-linear-regression/part_a_numerical), with both models adapted to the verified dispatch-time inputs.
+The modeling notebooks preserve the original [KNN submission](https://github.com/DavidGirges1/L3-Machine-Learning-Project/tree/part-a/asmaa-knn-regressor/part_a_numerical) and [Linear Regression submission](https://github.com/DavidGirges1/L3-Machine-Learning-Project/tree/part-a/menna-linear-regression/part_a_numerical), with both models using the shared preprocessing and raw-order predictor.
