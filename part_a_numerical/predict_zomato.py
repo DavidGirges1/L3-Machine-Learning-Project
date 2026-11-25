@@ -11,32 +11,39 @@ NUMERIC_RANGES = {
     "Delivery_person_Age": (18, 45),
     "Delivery_person_Ratings": (1, 5),
     "Vehicle_condition": (0, 3),
+    "multiple_deliveries": (0, 3),
     "Restaurant_latitude": (6, 38),
     "Restaurant_longitude": (68, 98),
     "Delivery_location_latitude": (6, 38),
     "Delivery_location_longitude": (68, 98),
 }
-CATEGORIES = ("Type_of_order", "Type_of_vehicle", "Festival", "City")
-DISPATCH_FIELDS = (*NUMERIC_RANGES, "Order_Date", "Time_Orderd", *CATEGORIES)
+CATEGORIES = (
+    "Weather_conditions", "Road_traffic_density", "Type_of_order",
+    "Type_of_vehicle", "Festival", "City",
+)
+ORDER_FIELDS = (*NUMERIC_RANGES, "Order_Date", "Time_Orderd", *CATEGORIES)
 
 
 def load_regressor(artifact_path=DEFAULT_ARTIFACT):
     """Load the selected model together with its fitted preprocessing."""
-    return joblib.load(artifact_path)
+    bundle = joblib.load(artifact_path)
+    if not set(CATEGORIES).issubset(bundle["encoder"].feature_names_in_):
+        raise ValueError("Regenerate the Zomato artifact with the current KNN notebook.")
+    return bundle
 
 
-def preprocess_dispatch_inputs(orders, bundle):
-    """Convert a table of raw dispatch fields to the training feature order."""
-    missing = [column for column in DISPATCH_FIELDS if column not in orders]
+def preprocess_order_inputs(orders, bundle):
+    """Convert a table of raw order fields to the training feature order."""
+    missing = [column for column in ORDER_FIELDS if column not in orders]
     if missing:
-        raise ValueError(f"Missing dispatch fields: {', '.join(missing)}")
+        raise ValueError(f"Missing order fields: {', '.join(missing)}")
 
     features = pd.DataFrame(index=orders.index)
     for column, (low, high) in NUMERIC_RANGES.items():
         values = pd.to_numeric(orders[column], errors="coerce")
         features[column] = values.where(values.between(low, high))
-    condition = features["Vehicle_condition"]
-    features["Vehicle_condition"] = condition.where(condition.isin([0, 1, 2, 3]))
+    for column in ("Vehicle_condition", "multiple_deliveries"):
+        features[column] = features[column].where(features[column].isin([0, 1, 2, 3]))
 
     # Match the distance and validity rules in notebook 01.
     lat1, lon1, lat2, lon2 = [
@@ -89,14 +96,14 @@ def preprocess_dispatch_inputs(orders, bundle):
 
 
 def predict_minutes(bundle, order):
-    """Predict delivery minutes for one mapping of raw dispatch fields."""
-    features = preprocess_dispatch_inputs(pd.DataFrame([order]), bundle)
+    """Predict delivery minutes for one mapping of raw order fields."""
+    features = preprocess_order_inputs(pd.DataFrame([order]), bundle)
     return float(bundle["model"].predict(features)[0])
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Predict Zomato delivery time from a JSON order.")
-    parser.add_argument("order_file", type=Path, help="Path to a JSON object with raw dispatch fields")
+    parser.add_argument("order_file", type=Path, help="Path to a JSON object with raw order fields")
     args = parser.parse_args()
     order = json.loads(args.order_file.read_text(encoding="utf-8"))
     print(predict_minutes(load_regressor(), order))

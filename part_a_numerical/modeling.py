@@ -13,7 +13,7 @@ def load_modeling_splits(data_path):
         target = pd.read_csv(data_path / f"y_{name}.csv")
         ids = pd.read_csv(data_path / f"{name}_IDs.csv")["ID"]
         imputed = pd.read_csv(data_path.parent / f"{name}_imputed.csv", usecols=["ID", "Time_taken (min)"])
-        assert features.shape == (size, 30), (name, features.shape)
+        assert features.shape == (size, 41), (name, features.shape)
         assert not {"ID", "Time_taken (min)"}.intersection(features.columns)
         assert np.isfinite(features.to_numpy(dtype=float)).all()
         assert ids.is_unique and ids.equals(imputed["ID"]), name
