@@ -15,3 +15,6 @@ venv/
 
 # Download Zomato source data locally from Kaggle.
 /part_a_numerical/datasets/Zomato Dataset.csv
+
+# Regenerate the Zomato KNN artifact locally from the original dataset.
+/models/zomato/regressor.joblib
