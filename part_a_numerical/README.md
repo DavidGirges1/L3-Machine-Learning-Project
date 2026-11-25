@@ -7,7 +7,7 @@ Predict delivery time in minutes from the Zomato Delivery Operations Analytics d
 ## Run the preprocessing notebooks
 
 1. Follow the [dataset download instructions](datasets/README.md) and place the original CSV there.
-2. Install JupyterLab, pandas, NumPy, Matplotlib, Seaborn, scikit-learn and joblib.
+2. Install the dependencies listed under [Milestone 2](#milestone-2--train-and-compare-the-models).
 3. Run each notebook in order. Each kernel can start from the repository root or this folder.
 
 | Notebook | Output |
@@ -22,6 +22,51 @@ The prediction point is dispatch. The feature set excludes weather, traffic and 
 
 See the original submissions from [Asmaa](https://github.com/DavidGirges1/L3-Machine-Learning-Project/pull/7) and [Menna and Asmaa](https://github.com/DavidGirges1/L3-Machine-Learning-Project/compare/part-a%2Fasmaa-zomato-initial-eda...part-a%2Fmenna-zomato-cleaning) for their individual commits.
 
-## Model comparison
+## Milestone 2 · Train and compare the models
 
-Compare Linear Regression and KNN Regressor. Tune at least one hyperparameter on validation data, such as the number of neighbors. On the final test set, report MAE, RMSE, R², and a predicted-vs-actual plot for each model.
+In Python 3.12, install the verified versions from the repository root.
+
+```bash
+python -m pip install -r part_a_numerical/requirements-predictor.txt jupyterlab matplotlib==3.10.8 seaborn==0.13.2
+python -m jupyter lab
+```
+
+Run preprocessing notebooks 01–04 in order, then run [KNN-regressor.ipynb](KNN-regressor.ipynb) followed by [Linear-Regression.ipynb](Linear-Regression.ipynb). Both use the fixed 31,908 train, 6,838 validation, and 6,838 test rows and the same 30 encoded features. The KNN notebook selects the handoff model by validation MAE before test evaluation. Both notebooks produce a predicted-vs-actual plot and report test errors.
+
+| Model | Validation MAE (min) | Test MAE (min) | Test RMSE (min) | Test R² |
+| --- | ---: | ---: | ---: | ---: |
+| Linear Regression | 5.7759 | 5.6914 | 7.1350 | 0.4233 |
+| KNN Regressor (21 neighbors) | 5.6106 | 5.5989 | 7.0422 | 0.4382 |
+
+Both models tended to overestimate orders that took up to 17 minutes and underestimate those that took more than 34 minutes. KNN had the lower validation MAE and is the GUI predictor.
+
+## Predict from a raw dispatch order
+
+Running the KNN notebook generates `models/zomato/regressor.joblib` with the trained regressor, fitted imputers, encoder, scaler and feature order. Generate the file once before running the GUI. The artifact stays local because the KNN estimator stores its fitted feature and target arrays.
+
+Load the artifact once in the GUI and call `predict_minutes(bundle, order)` for each order. The order uses the original field names and the result is a number in minutes. Use `null` for an unknown field to apply the fitted imputer. Dates use `DD-MM-YYYY` and times use local `HH:MM`. The predictor derives the straight-line distance and temporal features.
+
+```python
+from part_a_numerical.predict_zomato import load_regressor, predict_minutes
+
+bundle = load_regressor()
+minutes = predict_minutes(bundle, {
+    "Delivery_person_Age": 28,
+    "Delivery_person_Ratings": 4.7,
+    "Vehicle_condition": 2,
+    "Restaurant_latitude": 19.076,
+    "Restaurant_longitude": 72.878,
+    "Delivery_location_latitude": 19.096,
+    "Delivery_location_longitude": 72.908,
+    "Order_Date": "16-05-2026",
+    "Time_Orderd": "18:30",
+    "Type_of_order": "Meal",
+    "Type_of_vehicle": "motorcycle",
+    "Festival": "No",
+    "City": "Urban",
+})
+```
+
+You can also save the same order as JSON and run `python -m part_a_numerical.predict_zomato order.json` from the repository root.
+
+The modeling notebooks preserve the original [KNN submission](https://github.com/DavidGirges1/L3-Machine-Learning-Project/tree/part-a/asmaa-knn-regressor/part_a_numerical) and [Linear Regression submission](https://github.com/DavidGirges1/L3-Machine-Learning-Project/tree/part-a/menna-linear-regression/part_a_numerical), with both models adapted to the verified dispatch-time inputs.
