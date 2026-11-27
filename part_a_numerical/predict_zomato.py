@@ -42,8 +42,14 @@ def preprocess_order_inputs(orders, bundle):
     for column, (low, high) in NUMERIC_RANGES.items():
         values = pd.to_numeric(orders[column], errors="coerce")
         features[column] = values.where(values.between(low, high))
-    for column in ("Vehicle_condition", "multiple_deliveries"):
-        features[column] = features[column].where(features[column].isin([0, 1, 2, 3]))
+    # Match the validity rules used during training.
+    features["Vehicle_condition"] = features["Vehicle_condition"].where(
+    features["Vehicle_condition"].isin([0, 1, 2]),
+    )
+
+    features["multiple_deliveries"] = features["multiple_deliveries"].where(
+    features["multiple_deliveries"].isin([0, 1, 2, 3]),
+    )
 
     # Match the distance and validity rules in notebook 01.
     lat1, lon1, lat2, lon2 = [
@@ -56,7 +62,7 @@ def preprocess_order_inputs(orders, bundle):
     features["distance_km"] = distance.where(distance.between(0, 100))
 
     dates = pd.to_datetime(orders["Order_Date"], format="%d-%m-%Y", errors="coerce")
-    features["day_of_week"] = dates.dt.dayofweek
+    features["day_of_week"] = dates.dt.day_of_week
     order_times = orders["Time_Orderd"].astype("string").str.strip()
     fractional_day = pd.to_numeric(order_times, errors="coerce")
     minutes = (fractional_day * 1440).round()
