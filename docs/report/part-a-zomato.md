@@ -70,10 +70,13 @@ KNN performed better on all three reported test metrics: it had lower MAE and RM
 
 The modeling notebooks generate a predicted-vs-actual scatter plot for each model, with a dashed 45-degree reference line. Points closer to this line represent more accurate predictions.
 
-> **Figure export pending:** The current notebook versions display these plots during execution but do not save the figures into the repository. Export the plots from the latest 41-feature notebook run and add them here before the final report is submitted.
+**Linear Regression — predicted vs. actual**
 
-<!-- Add the exported Linear Regression plot at figures/zomato-linear-regression-predicted-vs-actual.png. -->
-<!-- Add the exported KNN plot at figures/zomato-knn-predicted-vs-actual.png. -->
+![Linear Regression predicted vs. actual plot](figures/zomato-linear-regression-predicted-vs-actual.png)
+
+**KNN Regressor — predicted vs. actual**
+
+![KNN predicted vs. actual plot](figures/zomato-knn-predicted-vs-actual.png)
 
 ## Discussion
 
