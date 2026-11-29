@@ -1,4 +1,4 @@
-# Versions used to build and reload models/sms-spam/classifier.joblib.
+# Versions used to build and reload models/sms-spam/linear_svm.joblib.
 joblib==1.5.3
 numpy==2.3.5
 scikit-learn==1.8.0

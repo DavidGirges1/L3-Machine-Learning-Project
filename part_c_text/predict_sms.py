@@ -3,9 +3,9 @@ from pathlib import Path
 
 import joblib
 
-from .SmsPreprocessing import clean_sms
+from SmsPreprocessing import clean_sms
 
-DEFAULT_ARTIFACT = Path(__file__).resolve().parents[1] / "models" / "sms-spam" / "classifier.joblib"
+DEFAULT_ARTIFACT = Path(__file__).resolve().parent / "models" / "sms-spam" / "linear_svm.joblib"
 
 
 def load_classifier(artifact_path=DEFAULT_ARTIFACT):

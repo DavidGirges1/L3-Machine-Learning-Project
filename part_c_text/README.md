@@ -2,33 +2,18 @@
 
 **Owners** Omar Waleed and Ali Morsy
 
-Classify raw SMS messages as `ham` or `spam` using the UCI SMS Spam Collection. The original data is included in [datasets/](datasets/).
+Classify SMS messages as spam or ham using the UCI SMS Spam Collection. The source contains 5,574 messages, including 4,827 ham and 747 spam.
 
-## Reproduce the models
+## Dataset and preprocessing milestone
 
-From the repository root in Python 3.12, install the dependencies and open JupyterLab.
+Follow the [dataset placement instructions](datasets/README.md). Document text cleaning choices for lowercasing, punctuation, numbers, stopwords, and HTML tags. Extract Bag of Words or TF-IDF features. Fit the vocabulary on training data and record its size. Keep the preprocessing notebook and its run instructions in this folder.
 
-```bash
-python -m pip install -r part_c_text/requirements-predictor.txt pandas==2.2.3 jupyterlab
-python -m jupyter lab
-```
+## Model comparison
 
-Open [SpamModeling.ipynb](SpamModeling.ipynb) and select **Restart Kernel and Run All Cells**. It independently reproduces the preprocessing in [TextPreprocessing.ipynb](TextPreprocessing.ipynb), so a separate preprocessing session is optional. It cleans and deduplicates the original messages, builds the seeded stratified splits (3,528 train, 756 validation, 756 test), and fits the sparse 6,059-term TF-IDF representation on training data only.
+Compare Logistic Regression and Linear SVM using a stratified split. Tune at least one hyperparameter per model on validation data. Report test accuracy, a confusion matrix, and per-class precision, recall, and F1.
 
-The notebook tunes Logistic Regression and Linear SVM by validation spam F1. When both models tie on that metric, it uses validation average precision. Logistic Regression wins that tie and is saved with the fitted vectorizer and label encoder at `models/sms-spam/classifier.joblib`. Both models' test metrics and labeled confusion matrices are in the notebook.
+## Run preprocessing
 
-## Predict from raw SMS
+Install JupyterLab, pandas and scikit-learn, then open [TextPreprocessing.ipynb](TextPreprocessing.ipynb) and run all cells. The source file is already in `datasets/`.
 
-Run these commands in a fresh terminal from the repository root. Prediction uses the saved artifact.
-
-```bash
-python -m pip install -r part_c_text/requirements-predictor.txt
-python -m part_c_text.predict_sms "Congratulations! You have won a free prize"
-python -m part_c_text.predict_sms "Hey, are we still meeting today?"
-```
-
-The examples return `spam` and `ham`, respectively. For the GUI, import `load_classifier` and `predict_sms` from `part_c_text.predict_sms`. Load the classifier once, then pass it and the raw message to `predict_sms(classifier, message)`.
-
-## Contributions
-
-Omar implemented Logistic Regression tuning and evaluation. Ali implemented Linear SVM tuning, evaluation, and the reusable SMS cleaner.
+The notebook lowercases messages, strips HTML, replaces URLs with a token, and removes punctuation, numbers and English stopwords. It removes empty messages and conflicting labels after normalization, then keeps each normalized message in a single split. Both split stages are seeded and stratified. The notebook reports the split sizes and TF-IDF vocabulary size and exposes the fitted vectorizer and feature matrices for the modeling stage.
