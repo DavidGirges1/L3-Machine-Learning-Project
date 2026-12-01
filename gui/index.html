@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Machine Learning Project</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #173d2a; font: 1rem system-ui, sans-serif; }
+    header { padding: 1rem 1.25rem 0; border-bottom: 1px solid #ccdbd0; }
+    h1 { margin: 0 0 1rem; font-size: 1.25rem; }
+    nav { display: flex; flex-wrap: wrap; gap: .5rem; }
+    button { font: inherit; padding: .6rem .8rem; color: inherit; background: #eef5ef; border: 1px solid #b8cdbc; border-radius: .4rem .4rem 0 0; cursor: pointer; }
+    button[aria-selected=true] { color: white; background: #184b31; border-color: #184b31; }
+    button:focus-visible { outline: 3px solid #396247; outline-offset: 3px; }
+    iframe { display: block; width: 100%; height: 82vh; min-height: 32rem; border: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Machine Learning Project</h1>
+    <nav role="tablist" aria-label="Project tasks">
+      <button role="tab" id="delivery" aria-selected="true" aria-controls="project-panel" data-src="/zomato/">Delivery time</button>
+      <button role="tab" id="waste" aria-selected="false" aria-controls="project-panel" tabindex="-1" data-src="/trashnet/">Waste image</button>
+      <button role="tab" id="spam" aria-selected="false" aria-controls="project-panel" tabindex="-1" data-src="/sms/">SMS spam</button>
+    </nav>
+  </header>
+  <main id="project-panel" role="tabpanel" aria-labelledby="delivery">
+    <iframe title="Delivery time" src="/zomato/"></iframe>
+  </main>
+  <script>
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    const panel = document.querySelector('#project-panel');
+    const frame = panel.querySelector('iframe');
+
+    function activate(index) {
+      const selected = tabs[index];
+      if (selected.getAttribute('aria-selected') === 'true') return;
+      for (const tab of tabs) {
+        tab.setAttribute('aria-selected', tab === selected);
+        tab.tabIndex = tab === selected ? 0 : -1;
+      }
+      panel.setAttribute('aria-labelledby', selected.id);
+      frame.title = selected.textContent;
+      frame.src = selected.dataset.src;
+    }
+
+    for (const [index, tab] of tabs.entries()) {
+      tab.addEventListener('click', () => activate(index));
+      tab.addEventListener('keydown', event => {
+        const destinations = {
+          ArrowLeft: (index + tabs.length - 1) % tabs.length,
+          ArrowRight: (index + 1) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1,
+        };
+        if (!(event.key in destinations)) return;
+        event.preventDefault();
+        activate(destinations[event.key]);
+        tabs[destinations[event.key]].focus();
+      });
+    }
+  </script>
+</body>
+</html>

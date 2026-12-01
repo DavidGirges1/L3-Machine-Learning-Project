@@ -1,0 +1,5 @@
+-r part_a_numerical/requirements-predictor.txt
+-r part_b_images/requirements-predictor.txt
+-r part_c_text/requirements-predictor.txt
+fastapi
+uvicorn

@@ -18,3 +18,7 @@ venv/
 
 # Regenerate the Zomato KNN artifact locally from the original dataset.
 /models/zomato/regressor.joblib
+
+# SMS GUI build output and local dependencies.
+/part_c_text/web/dist/
+/part_c_text/web/node_modules/
