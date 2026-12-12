@@ -1,5 +1,6 @@
-
-const endpoint = import.meta.env.DEV ? "/api/predict" : "/zomato-api/api/predict";
+const endpoint = import.meta.env.DEV
+  ? "/api/predict"
+  : "/zomato-api/api/predict";
 
 export async function predictDelivery(requestData) {
   const response = await fetch(endpoint, {
@@ -16,7 +17,8 @@ export async function predictDelivery(requestData) {
     throw new Error(
       typeof data.detail === "string"
         ? data.detail
-        : data.detail?.map?.(issue => issue.msg).join(", ") || "Something went wrong while predicting delivery time."
+        : data.detail?.map?.(issue => issue.msg).join(", ") ||
+          "Something went wrong while predicting delivery time."
     );
   }
 

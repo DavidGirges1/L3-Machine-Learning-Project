@@ -1,4 +1,3 @@
-
 import PredictionForm from "./components/PredictionForm";
 
 function App() {
@@ -30,7 +29,7 @@ function App() {
           </h2>
 
           <p className="mt-3 max-w-2xl text-slate-600">
-            Enter the order details below
+            Enter the order details below, choose a machine learning model,
             and get an estimated food delivery time in minutes.
           </p>
         </div>
