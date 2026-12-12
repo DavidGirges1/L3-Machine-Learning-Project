@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import FormSection from "./FormSection";
 import { predictDelivery } from "../services/predictionApi";
@@ -24,35 +23,20 @@ const initialForm = {
 
 const categories = {
   Weather_conditions: [
-    "Cloudy",
-    "Fog",
-    "Sandstorms",
-    "Stormy",
-    "Sunny",
-    "Windy",
+    "Cloudy", "Fog", "Sandstorms", "Stormy", "Sunny", "Windy",
   ],
   Road_traffic_density: ["High", "Jam", "Low", "Medium"],
   Type_of_order: ["Buffet", "Drinks", "Meal", "Snack"],
   Type_of_vehicle: [
-    "bicycle",
-    "electric_scooter",
-    "motorcycle",
-    "scooter",
+    "bicycle", "electric_scooter", "motorcycle", "scooter",
   ],
   Festival: ["No", "Yes"],
   City: ["Metropolitian", "Semi-Urban", "Urban"],
 };
 
 function InputField({
-  label,
-  name,
-  value,
-  onChange,
-  type = "text",
-  options,
-  min,
-  max,
-  step,
+  label, name, value, onChange, type = "text",
+  options, min, max, step,
 }) {
   const commonClass =
     "w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100";
@@ -108,11 +92,7 @@ function PredictionForm() {
 
   function handleChange(event) {
     const { name, value } = event.target;
-
-    setForm((previous) => ({
-      ...previous,
-      [name]: value,
-    }));
+    setForm((previous) => ({ ...previous, [name]: value }));
   }
 
   function handleReset() {
@@ -124,7 +104,6 @@ function PredictionForm() {
 
   async function handleSubmit(event) {
     event.preventDefault();
-
     setLoading(true);
     setResult(null);
     setError("");
@@ -185,7 +164,7 @@ function PredictionForm() {
         />
 
         <InputField
-          label="Vehicle Condition (0–2)"
+          label="Vehicle Condition (0-2)"
           name="Vehicle_condition"
           type="number"
           min={0}
@@ -196,7 +175,7 @@ function PredictionForm() {
         />
 
         <InputField
-          label="Multiple Deliveries (0–3)"
+          label="Multiple Deliveries (0-3)"
           name="multiple_deliveries"
           type="number"
           min={0}
@@ -215,8 +194,8 @@ function PredictionForm() {
           label="Restaurant Latitude"
           name="Restaurant_latitude"
           type="number"
-          min={-90}
-          max={90}
+          min={6}
+          max={38}
           value={form.Restaurant_latitude}
           onChange={handleChange}
         />
@@ -225,8 +204,8 @@ function PredictionForm() {
           label="Restaurant Longitude"
           name="Restaurant_longitude"
           type="number"
-          min={-180}
-          max={180}
+          min={68}
+          max={98}
           value={form.Restaurant_longitude}
           onChange={handleChange}
         />
@@ -235,8 +214,8 @@ function PredictionForm() {
           label="Delivery Latitude"
           name="Delivery_location_latitude"
           type="number"
-          min={-90}
-          max={90}
+          min={6}
+          max={38}
           value={form.Delivery_location_latitude}
           onChange={handleChange}
         />
@@ -245,8 +224,8 @@ function PredictionForm() {
           label="Delivery Longitude"
           name="Delivery_location_longitude"
           type="number"
-          min={-180}
-          max={180}
+          min={68}
+          max={98}
           value={form.Delivery_location_longitude}
           onChange={handleChange}
         />

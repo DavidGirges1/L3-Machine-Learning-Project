@@ -1,8 +1,9 @@
-
-const API_BASE_URL = "http://127.0.0.1:8000";
+const endpoint = import.meta.env.DEV
+  ? "/api/predict"
+  : "/zomato-api/api/predict";
 
 export async function predictDelivery(requestData) {
-  const response = await fetch(`${API_BASE_URL}/api/predict`, {
+  const response = await fetch(endpoint, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -16,7 +17,8 @@ export async function predictDelivery(requestData) {
     throw new Error(
       typeof data.detail === "string"
         ? data.detail
-        : "Something went wrong while predicting delivery time."
+        : data.detail?.map?.(issue => issue.msg).join(", ") ||
+          "Something went wrong while predicting delivery time."
     );
   }
 

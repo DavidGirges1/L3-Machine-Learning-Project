@@ -1,4 +1,3 @@
-
 import PredictionForm from "./components/PredictionForm";
 
 function App() {

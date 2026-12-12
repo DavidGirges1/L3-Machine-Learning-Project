@@ -6,9 +6,9 @@ Predict delivery time in minutes from order details, classify waste from a photo
 | --- | --- | --- |
 | **1 · Data and preprocessing** | **Complete** | Original data sources, reproducible preprocessing, and fixed train, validation, and test splits. |
 | **2 · Train and evaluate models** | **Complete** | All three pairs evaluated their required models and verified that their chosen predictor can reload and accept raw input. |
-| **3 · GUI and submission** | **Current** | Integrate the saved predictors into one GUI, complete the report and cover sheet, and prepare for the discussion. |
+| **3 · GUI and submission** | **Current** | The shared GUI is available. Complete the combined report and cover sheet, then prepare for the discussion. |
 
-[Professor’s project guidelines](docs/ML-Project-Guidelines.pdf) · [Repository instructions](AGENTS.md)
+[Repository guidelines](docs/ML-Project-Guidelines.md) · [Repository instructions](AGENTS.md)
 
 ## Completed work
 
@@ -36,7 +36,18 @@ python -m pip install -r part_a_numerical/requirements-predictor.txt -r part_b_i
 
 ### 1. One GUI with three tabs
 
-Build one app in `gui/`. Use the existing predictor modules to keep preprocessing consistent with training. The professor allows a simple GUI such as Streamlit, Gradio, or Tkinter. Load each saved predictor once per app session or process. Prediction runs without training.
+```bash
+python -m pip install -r requirements.txt
+npm --prefix gui/frontend ci
+npm --prefix gui/frontend run build
+npm --prefix part_c_text/web ci
+npm --prefix part_c_text/web run build
+python -m uvicorn gui.app:app
+```
+
+Open <http://127.0.0.1:8000>. Review the [Zomato report draft](docs/report/part-a-zomato.md) and [SMS report draft](part_c_text/Report/part-c-sms.pdf) while preparing the combined report.
+
+Run the shared app from the repository root with Python 3.12 and Node 24. Generate the 41-feature Zomato artifact using the Part A guide before predicting on that tab. TrashNet runs the exported weights in the browser and SMS Spam uses the committed Python model. The app loads saved models without training.
 
 | Tab | Input and output | Existing handoff |
 | --- | --- | --- |
@@ -45,7 +56,7 @@ Build one app in `gui/`. Use the existing predictor modules to keep preprocessin
 | SMS spam | Type or paste a message and show `ham` or `spam`. | `part_c_text.predict_sms` → `load_classifier()`, then `predict_sms(classifier, message)` |
 
 - [ ] Each pair connects its tab and tests it with a valid example. Handle missing input, invalid uploads or fields, and a missing model file with a readable message.
-- [ ] Add one root `requirements.txt` covering the GUI and all three predictors. Record the exact GUI launch command here once the entry point exists.
+- [x] Add the root dependencies and document the shared GUI launch command.
 - [ ] From a fresh checkout, follow the data and model setup, launch the GUI, and get a prediction from each tab. Capture one screenshot per tab showing both the input and the prediction.
 
 ### 2. One report for all three tracks
