@@ -19,6 +19,9 @@ def predict_sms(classifier, raw_text):
         raise ValueError("Enter a nonempty SMS message.")
 
     features = classifier["vectorizer"].transform([clean_sms(raw_text)])
+    if features.nnz == 0:
+        raise ValueError("No words matched the SMS vocabulary. Try a longer message in English.")
+
     prediction = classifier["model"].predict(features)
     return str(classifier["label_encoder"].inverse_transform(prediction)[0])
 
@@ -27,4 +30,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Classify an SMS message.")
     parser.add_argument("message", help="Raw SMS text")
     args = parser.parse_args()
-    print(predict_sms(load_classifier(), args.message))
+    classifier = load_classifier()
+    try:
+        print(predict_sms(classifier, args.message))
+    except ValueError as error:
+        parser.error(str(error))
