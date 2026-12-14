@@ -28,7 +28,7 @@ def load_regressor(artifact_path=DEFAULT_ARTIFACT):
     """Load the selected model together with its fitted preprocessing."""
     bundle = joblib.load(artifact_path)
     if not set(CATEGORIES).issubset(bundle["encoder"].feature_names_in_):
-        raise ValueError("Regenerate the Zomato artifact with the current KNN notebook.")
+        raise ValueError("Run 05-regression.ipynb again to save the 41-feature model.")
     return bundle
 
 
