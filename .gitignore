@@ -6,19 +6,11 @@ venv/
 .env
 .DS_Store
 
-# Keep generated dataset outputs local.
-/part_*/datasets/processed/
+# Generated data and locally downloaded datasets.
+/datasets/zomato/
+/datasets/trashnet/
+/part_a_numerical/datasets/
+/part_b_images/datasets/
 
-# TrashNet original files are distributed by the dataset authors.
-/part_b_images/datasets/*
-!/part_b_images/datasets/README.md
-
-# Download Zomato source data locally from Kaggle.
-/part_a_numerical/datasets/Zomato Dataset.csv
-
-# Regenerate the Zomato KNN artifact locally from the original dataset.
+# Generated locally because KNN retains the training vectors.
 /models/zomato/regressor.joblib
-
-# SMS GUI build output and local dependencies.
-/part_c_text/web/dist/
-/part_c_text/web/node_modules/

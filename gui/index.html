@@ -4,62 +4,159 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Machine Learning Project</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; color: #173d2a; font: 1rem system-ui, sans-serif; }
-    header { padding: 1rem 1.25rem 0; border-bottom: 1px solid #ccdbd0; }
-    h1 { margin: 0 0 1rem; font-size: 1.25rem; }
-    nav { display: flex; flex-wrap: wrap; gap: .5rem; }
-    button { font: inherit; padding: .6rem .8rem; color: inherit; background: #eef5ef; border: 1px solid #b8cdbc; border-radius: .4rem .4rem 0 0; cursor: pointer; }
-    button[aria-selected=true] { color: white; background: #184b31; border-color: #184b31; }
-    button:focus-visible { outline: 3px solid #396247; outline-offset: 3px; }
-    iframe { display: block; width: 100%; height: 82vh; min-height: 32rem; border: 0; }
-  </style>
+  <link rel="stylesheet" href="/static/bootstrap.min.css">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
 </head>
-<body>
-  <header>
-    <h1>Machine Learning Project</h1>
-    <nav role="tablist" aria-label="Project tasks">
-      <button role="tab" id="delivery" aria-selected="true" aria-controls="project-panel" data-src="/zomato/">Delivery time</button>
-      <button role="tab" id="waste" aria-selected="false" aria-controls="project-panel" tabindex="-1" data-src="/trashnet/">Waste image</button>
-      <button role="tab" id="spam" aria-selected="false" aria-controls="project-panel" tabindex="-1" data-src="/sms/">SMS spam</button>
-    </nav>
+<body data-part="delivery">
+  <header class="bg-white border-bottom">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between">
+      <h1 class="fs-5 fw-bold my-3">Machine Learning Project</h1>
+      <nav class="nav nav-underline" aria-label="Prediction tasks">
+        <button class="nav-link" aria-controls="delivery" aria-pressed="true">Delivery time</button>
+        <button class="nav-link" aria-controls="waste" aria-pressed="false">Waste image</button>
+        <button class="nav-link" aria-controls="sms" aria-pressed="false">SMS spam</button>
+      </nav>
+    </div>
   </header>
-  <main id="project-panel" role="tabpanel" aria-labelledby="delivery">
-    <iframe title="Delivery time" src="/zomato/"></iframe>
+
+  <main class="container my-4">
+    <form id="delivery" action="/delivery" method="post">
+      <div class="heading">
+        <h2>Estimate delivery time</h2>
+        <span>Zomato · KNN regression</span>
+      </div>
+      <fieldset>
+        <legend>Order details</legend>
+        <div class="row row-cols-2 row-cols-lg-4 g-3">
+          <label>Order date
+            <input class="form-control" type="date" name="Order_Date" value="2022-02-15" required>
+          </label>
+          <label>Order time
+            <input class="form-control" type="time" name="Time_Orderd" value="18:30" required>
+          </label>
+          <label>Order type
+            <select class="form-select" name="Type_of_order">
+              <option>Buffet</option><option>Drinks</option><option selected>Meal</option><option>Snack</option>
+            </select>
+          </label>
+          <label>Other deliveries (0–3)
+            <input class="form-control" type="number" name="multiple_deliveries" min="0" max="3" value="1" required>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Rider and vehicle</legend>
+        <div class="row row-cols-2 row-cols-lg-4 g-3">
+          <label>Age (18–45)
+            <input class="form-control" type="number" name="Delivery_person_Age" min="18" max="45" value="30" required>
+          </label>
+          <label>Rating (1–5)
+            <input class="form-control" type="number" name="Delivery_person_Ratings" min="1" max="5" step="0.1" value="4.6" required>
+          </label>
+          <label>Vehicle type
+            <select class="form-select" name="Type_of_vehicle">
+              <option value="bicycle">Bicycle</option>
+              <option value="electric_scooter">Electric scooter</option>
+              <option value="motorcycle" selected>Motorcycle</option>
+              <option value="scooter">Scooter</option>
+            </select>
+          </label>
+          <label>Vehicle condition (0–3)
+            <input class="form-control" type="number" name="Vehicle_condition" min="0" max="3" value="2" required>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Delivery conditions</legend>
+        <div class="row row-cols-2 row-cols-lg-4 g-3">
+          <label>Weather
+            <select class="form-select" name="Weather_conditions">
+              <option>Cloudy</option><option>Fog</option><option>Sandstorms</option>
+              <option>Stormy</option><option selected>Sunny</option><option>Windy</option>
+            </select>
+          </label>
+          <label>Traffic
+            <select class="form-select" name="Road_traffic_density">
+              <option selected>High</option><option>Jam</option><option>Low</option><option>Medium</option>
+            </select>
+          </label>
+          <label>City type
+            <select class="form-select" name="City">
+              <option value="Metropolitian">Metropolitan</option><option>Semi-Urban</option><option>Urban</option>
+            </select>
+          </label>
+          <label>Festival
+            <select class="form-select" name="Festival"><option>No</option><option>Yes</option></select>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Route coordinates</legend>
+        <div class="row row-cols-2 row-cols-lg-4 g-3">
+          <label>Pickup latitude
+            <input class="form-control" type="number" name="Restaurant_latitude" min="6" max="38" step="any" value="12.9352" required>
+          </label>
+          <label>Pickup longitude
+            <input class="form-control" type="number" name="Restaurant_longitude" min="68" max="98" step="any" value="77.6245" required>
+          </label>
+          <label>Drop-off latitude
+            <input class="form-control" type="number" name="Delivery_location_latitude" min="6" max="38" step="any" value="12.9752" required>
+          </label>
+          <label>Drop-off longitude
+            <input class="form-control" type="number" name="Delivery_location_longitude" min="68" max="98" step="any" value="77.6845" required>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button class="btn predict" type="submit">Estimate time</button>
+        <button class="btn btn-outline-secondary" type="reset">Reset order</button>
+        <output aria-live="polite"></output>
+      </div>
+    </form>
+
+    <form id="waste" action="/waste" method="post" enctype="multipart/form-data" hidden>
+      <div class="heading">
+        <h2>Classify a recyclable</h2>
+        <span>TrashNet · Color-weighted KNN</span>
+      </div>
+      <div class="row g-4 flex-row-reverse align-items-center">
+        <div class="col-md">
+          <label for="photo" class="fs-6 fw-semibold">Photo of one item</label>
+          <p class="mt-2">The model recognizes cardboard, glass, metal, paper and plastic.</p>
+          <input id="photo" class="form-control" type="file" name="photo" accept="image/jpeg,image/png" aria-describedby="limits" required>
+          <p id="limits" class="form-text">JPG or PNG, up to 10 MB and 24 megapixels.</p>
+        </div>
+        <div class="col-md" id="preview" hidden>
+          <img class="img-fluid rounded" alt="Selected item">
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn predict" type="submit">Classify image</button>
+        <output aria-live="polite"></output>
+      </div>
+    </form>
+
+    <form id="sms" action="/sms" method="post" hidden>
+      <div class="heading">
+        <h2>Check a text message</h2>
+        <span>SMS Spam · Linear SVM</span>
+      </div>
+      <label for="message" class="fs-6 fw-semibold">Message</label>
+      <textarea class="form-control" id="message" name="message" rows="5" placeholder="Type or paste an English SMS" required>Congratulations! You have won a free prize, call now to claim</textarea>
+      <div class="d-flex gap-2 mt-3">
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="spam-example">Spam example</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="ham-example">Ham example</button>
+      </div>
+      <div class="actions">
+        <button class="btn predict" type="submit">Check message</button>
+        <output aria-live="polite"></output>
+      </div>
+    </form>
   </main>
-  <script>
-    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
-    const panel = document.querySelector('#project-panel');
-    const frame = panel.querySelector('iframe');
-
-    function activate(index) {
-      const selected = tabs[index];
-      if (selected.getAttribute('aria-selected') === 'true') return;
-      for (const tab of tabs) {
-        tab.setAttribute('aria-selected', tab === selected);
-        tab.tabIndex = tab === selected ? 0 : -1;
-      }
-      panel.setAttribute('aria-labelledby', selected.id);
-      frame.title = selected.textContent;
-      frame.src = selected.dataset.src;
-    }
-
-    for (const [index, tab] of tabs.entries()) {
-      tab.addEventListener('click', () => activate(index));
-      tab.addEventListener('keydown', event => {
-        const destinations = {
-          ArrowLeft: (index + tabs.length - 1) % tabs.length,
-          ArrowRight: (index + 1) % tabs.length,
-          Home: 0,
-          End: tabs.length - 1,
-        };
-        if (!(event.key in destinations)) return;
-        event.preventDefault();
-        activate(destinations[event.key]);
-        tabs[destinations[event.key]].focus();
-      });
-    }
-  </script>
 </body>
 </html>

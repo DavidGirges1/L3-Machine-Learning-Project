@@ -1,11 +1,20 @@
-import argparse
+import re
 from pathlib import Path
 
 import joblib
-
-from .SmsPreprocessing import clean_sms
+from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
 
 DEFAULT_ARTIFACT = Path(__file__).resolve().parents[1] / "models" / "sms-spam" / "classifier.joblib"
+
+
+def clean_sms(text):
+    text = text.lower()
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = re.sub(r"https?://\S+|www\.\S+", " url ", text)
+
+    # Use spaces so punctuation and numbers don't join two words.
+    text = re.sub(r"[\W\d_]+", " ", text)
+    return " ".join(word for word in text.split() if word not in ENGLISH_STOP_WORDS)
 
 
 def load_classifier(artifact_path=DEFAULT_ARTIFACT):
@@ -19,12 +28,8 @@ def predict_sms(classifier, raw_text):
         raise ValueError("Enter a nonempty SMS message.")
 
     features = classifier["vectorizer"].transform([clean_sms(raw_text)])
+    if features.nnz == 0:
+        raise ValueError("No words matched the SMS vocabulary. Try a longer message in English.")
+
     prediction = classifier["model"].predict(features)
     return str(classifier["label_encoder"].inverse_transform(prediction)[0])
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Classify an SMS message.")
-    parser.add_argument("message", help="Raw SMS text")
-    args = parser.parse_args()
-    print(predict_sms(load_classifier(), args.message))

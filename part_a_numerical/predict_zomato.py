@@ -1,5 +1,3 @@
-import argparse
-import json
 from pathlib import Path
 
 import joblib
@@ -28,7 +26,7 @@ def load_regressor(artifact_path=DEFAULT_ARTIFACT):
     """Load the selected model together with its fitted preprocessing."""
     bundle = joblib.load(artifact_path)
     if not set(CATEGORIES).issubset(bundle["encoder"].feature_names_in_):
-        raise ValueError("Regenerate the Zomato artifact with the current KNN notebook.")
+        raise ValueError("Run Zomato.ipynb again to save the 41-feature model.")
     return bundle
 
 
@@ -45,7 +43,7 @@ def preprocess_order_inputs(orders, bundle):
     for column in ("Vehicle_condition", "multiple_deliveries"):
         features[column] = features[column].where(features[column].isin([0, 1, 2, 3]))
 
-    # Match the distance and validity rules in notebook 01.
+    # Use the same distance limits as the notebook.
     lat1, lon1, lat2, lon2 = [
         np.radians(features.pop(column))
         for column in ("Restaurant_latitude", "Restaurant_longitude",
@@ -99,11 +97,3 @@ def predict_minutes(bundle, order):
     """Predict delivery minutes for one mapping of raw order fields."""
     features = preprocess_order_inputs(pd.DataFrame([order]), bundle)
     return float(bundle["model"].predict(features)[0])
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Predict Zomato delivery time from a JSON order.")
-    parser.add_argument("order_file", type=Path, help="Path to a JSON object with raw order fields")
-    args = parser.parse_args()
-    order = json.loads(args.order_file.read_text(encoding="utf-8"))
-    print(predict_minutes(load_regressor(), order))
