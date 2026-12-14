@@ -1,5 +1,12 @@
--r part_a_numerical/requirements-predictor.txt
--r part_b_images/requirements-predictor.txt
--r part_c_text/requirements-predictor.txt
-fastapi
-uvicorn
+fastapi==0.141.1
+uvicorn==0.52.1
+python-multipart==0.0.32
+
+# Versions used to save and load the model files.
+joblib==1.5.3
+numpy==2.3.5
+pandas==2.2.3
+Pillow==12.3.0
+scikit-image==0.26.0
+scikit-learn==1.8.0
+scipy==1.17.0
